@@ -81,7 +81,10 @@
 
   /* ---------- sticky mobile CTA ---------- */
   var sticky = document.getElementById('lz-sticky');
-  var hero = document.querySelector('.lz-hero');
+  /* #hero exists on every page; .lz-hero only on the home page.
+     Using the id keeps the sticky bar and annotation button working on
+     Websites and Work, which use a plain .lz-sec hero. */
+  var hero = document.getElementById('hero') || document.querySelector('.lz-hero');
   var finalSec = document.querySelector('.lz-final');
   var annoBox = document.querySelector('.lz-anno');
   var pastHero = false;
@@ -104,6 +107,9 @@
         stickyUpdate();
       }).observe(finalSec);
     }
+  } else {
+    /* no observer: never leave the mobile controls permanently hidden */
+    stickyUpdate();
   }
 
   /* ---------- nav shadow ---------- */
@@ -192,9 +198,10 @@
 
   var annoCheck = document.getElementById('lz-anno-check');
 
-  function setAnno(on) {
+  function setAnno(on, persist) {
     document.body.classList.toggle('anno-on', on);
     if (annoCheck) annoCheck.checked = on;
+    if (persist === false) return;
     try {
       localStorage.setItem(ANNO_KEY, on ? 'on' : 'off');
     } catch (e) {}
@@ -205,8 +212,26 @@
     stored = localStorage.getItem(ANNO_KEY) || 'on';
   } catch (e) {}
 
+  /* `?anno=off` is used by the report's Preview tab. It must survive
+     navigation inside the iframe, so remember it for this tab. An explicit
+     "Markers" toggle by the reviewer clears it again. */
+  var FORCE_KEY = 'lz-anno-force-off';
+  var forceOff = false;
+  try {
+    var annoParam = new URLSearchParams(window.location.search).get('anno');
+    if (annoParam === 'off') {
+      forceOff = true;
+      sessionStorage.setItem(FORCE_KEY, '1');
+    } else if (annoParam === 'on') {
+      forceOff = false;
+      sessionStorage.removeItem(FORCE_KEY);
+    } else {
+      forceOff = sessionStorage.getItem(FORCE_KEY) === '1';
+    }
+  } catch (e) {}
+
   if (annoBtn && annoPanel) {
-    setAnno(stored !== 'off');
+    setAnno(!forceOff && stored !== 'off', !forceOff);
 
     annoBtn.addEventListener('click', function () {
       var willOpen = annoPanel.hidden;
@@ -216,6 +241,9 @@
 
     if (annoCheck) {
       annoCheck.addEventListener('change', function () {
+        try {
+          sessionStorage.removeItem(FORCE_KEY);
+        } catch (e) {}
         setAnno(annoCheck.checked);
       });
     }

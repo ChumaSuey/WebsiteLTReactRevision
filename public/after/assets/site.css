@@ -334,8 +334,8 @@ textarea {
 .lz-banner__x {
   margin-left: auto;
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border: 1px solid #e4cf94;
   background: #fffdf6;
   border-radius: 8px;
@@ -828,6 +828,10 @@ textarea {
   gap: 16px;
 }
 
+.lz-pillars--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .lz-pillar {
   display: flex;
   gap: 18px;
@@ -1008,6 +1012,37 @@ textarea {
 .lz-step p {
   font-size: 15px;
   color: var(--muted);
+}
+
+/* ---------- compact step line ---------- */
+.lz-stepsline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lz-stepsline b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lz-stepsline span[aria-hidden] {
+  color: #9db4d0;
+  font-weight: 600;
+}
+
+.lz-stepsline__nowrap {
+  white-space: nowrap;
+}
+
+.lz-capture .lz-stepsline {
+  margin: 0 0 20px;
 }
 
 /* ---------- work ---------- */
@@ -1610,6 +1645,12 @@ textarea {
   gap: 9px;
 }
 
+.lz-foot ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
 .lz-foot a {
   transition: color 160ms ease;
 }
@@ -1808,6 +1849,10 @@ body.anno-on .lz-pin {
   }
 
   .lz-grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lz-pillars--3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2023,6 +2068,7 @@ body.anno-on .lz-pin {
   .lz-anno {
     bottom: calc(84px + env(safe-area-inset-bottom));
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(10px);
     transition: opacity 220ms var(--ease), transform 220ms var(--ease);
@@ -2030,6 +2076,7 @@ body.anno-on .lz-pin {
 
   .lz-anno.is-ready {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: none;
   }
@@ -2057,6 +2104,46 @@ body.anno-on .lz-pin {
 /* keep the annotation button clear of footer links */
 body.at-footer .lz-anno {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(10px);
+}
+
+/* ---------- small-phone compaction: keep the first CTA near the fold ---------- */
+@media (max-width: 380px) {
+  .lz-hero {
+    padding-top: 26px;
+  }
+
+  .lz-hero__copy {
+    gap: 20px;
+  }
+
+  .lz-hook {
+    font-size: 40px;
+  }
+
+  .lz-hero__sub {
+    font-size: 16px;
+  }
+}
+
+/* three pillars in a two-column tablet grid: let the last one use the row.
+   Only 861–1024px is actually two columns; ≤860px is already one column. */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .lz-pillars--3 > article:nth-child(3) {
+    grid-column: span 2;
+  }
+}
+
+/* tablet: the horizontal menu needs tighter spacing before it wraps */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .lz-menu {
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  .lz-nav .lz-btn {
+    padding: 0 16px;
+  }
 }
