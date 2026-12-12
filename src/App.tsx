@@ -5,10 +5,11 @@ import { Fixes } from './pages/Fixes'
 import { Pages } from './pages/Pages'
 import { Snippets } from './pages/Snippets'
 import { QA } from './pages/QA'
+import { Preview } from './pages/Preview'
 import { useHashRoute } from './lib/useHashRoute'
 
 export default function App() {
-  const { route, focus, go } = useHashRoute()
+  const { route, focus, page, to, go } = useHashRoute()
 
   return (
     <>
@@ -22,8 +23,9 @@ export default function App() {
         {route === 'pages' && <Pages />}
         {route === 'snippets' && <Snippets />}
         {route === 'qa' && <QA />}
+        {route === 'preview' && <Preview page={page} to={to} />}
       </main>
-      <Footer />
+      {route !== 'preview' && <Footer />}
     </>
   )
 }

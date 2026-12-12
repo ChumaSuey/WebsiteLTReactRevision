@@ -4,9 +4,10 @@ import { routes } from '../lib/useHashRoute'
 const labels: Record<Route, string> = {
   overview: 'Overview',
   fixes: 'Fixes',
-  pages: 'Page audit',
+  pages: 'Audit',
   snippets: 'Snippets',
   qa: 'QA',
+  preview: 'Preview',
 }
 
 export function Header({ route }: { route: Route }) {

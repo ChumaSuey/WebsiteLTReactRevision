@@ -8,6 +8,19 @@ import { PricingDemo } from './demos/PricingDemo'
 import { ContactDemo } from './demos/ContactDemo'
 import type { Demo } from '../data/fixes'
 
+const previewLinks: Record<string, { page: string; to?: string }> = {
+  'hero-h1': { page: 'home', to: 'hero' },
+  'social-proof': { page: 'home', to: 'proof' },
+  'pricing-anchor': { page: 'websites', to: 'tiers' },
+  'inline-capture': { page: 'websites', to: 'capture' },
+  analytics: { page: 'websites', to: 'capture' },
+  'word-highlight-contrast': { page: 'home', to: 'owner' },
+  'sticky-cta-focusable': { page: 'home', to: 'final' },
+  'mobile-preview-frame': { page: 'home', to: 'preview-steps' },
+  'es-broken-links': { page: 'home' },
+  'no-calls-copy': { page: 'home', to: 'hero' },
+}
+
 function DemoView({ demo }: { demo: Demo }) {
   if (demo === 'hero') return <HeroFixed />
   if (demo === 'proof') return <SocialProofDemo />
@@ -59,6 +72,18 @@ export function FixCard({ fix }: { fix: Fix }) {
           <span className="fix__id">#{fix.id}</span>
         </div>
         <h3>{fix.title}</h3>
+        {previewLinks[fix.id] && (
+          <p className="mt-14">
+            <a
+              className="link"
+              href={`#/preview?page=${previewLinks[fix.id].page}${
+                previewLinks[fix.id].to ? `&to=${previewLinks[fix.id].to}` : ''
+              }`}
+            >
+              See it applied in the corrected site →
+            </a>
+          </p>
+        )}
       </header>
 
       <div className="fix__body">

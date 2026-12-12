@@ -51,11 +51,17 @@ index.html
 src/
   data/site.json      parsed inventory: pages, metas, measurements
   data/fixes.ts       the 19 fixes: evidence, why, code, effort, risk, verification
-  pages/              Overview, Fixes, Pages, Snippets, QA
+  pages/              Overview, Fixes, Pages, Snippets, QA, Preview
   components/
     FixCard.tsx       fix renderer (before / after / paste-ready tabs)
     demos/            live "after" components rendered with the real brand tokens
   styles.css          design tokens borrowed from lezamateam.com
+public/after/         the corrected site: vanilla HTML/CSS/JS, GHL-shaped
+  index.html          corrected home
+  websites.html       priced tiers + inline capture + tel/sms
+  work.html           cases + testimonials + capture
+  assets/site.css     scoped .lz design system
+  assets/site.js      nav, FAQ, form demo, annotation pins
 scripts/
   screenshots.mjs     Playwright baseline capture
 public/before/        live-site screenshots (1440 / 390 / full page)
@@ -88,8 +94,29 @@ document, not a page for search engines.
 | `#/pages` | parsed inventory + before screenshots + portfolio audit |
 | `#/snippets` | paste order for GHL, in the order it should ship |
 | `#/qa` | release checklist with observable results and tools |
+| `#/preview` | the corrected site, live, with a Before/After switch |
 
 Deep link to a single fix: `#/fixes?focus=pricing-anchor`.
+Deep link to the corrected site: `#/preview?page=websites&to=capture`.
+
+---
+
+## The corrected site (`public/after/`)
+
+A complete, navigable version of the site with every fix applied at once. It is **plain HTML, CSS
+and JavaScript** — no build step — using the same `.lz-*` namespace as the GoHighLevel block, so a
+section can be lifted into the custom-code field almost verbatim.
+
+- **Sample content is labelled.** The banner at the top says so, and it dismisses. Prices, quotes
+  and the review count are placeholders; nothing fake should ship.
+- **Annotations are on by default.** Numbered markers sit on each fixed section (desktop) and a
+  drawer lists every fix on the page with a link back to the matching card.
+- **The Spanish switcher is disabled, not fake.** The preview does not include ES pages, so the
+  control is marked as unavailable instead of pointing at another 404.
+- **The form is a UI demo.** It validates and shows a success state, then says it would create a
+  contact in the GHL pipeline. There is no backend.
+
+It opens standalone at `/after/index.html` and is embedded in the report's **Preview** tab.
 
 ---
 

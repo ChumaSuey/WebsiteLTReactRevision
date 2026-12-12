@@ -42,11 +42,11 @@ export function Overview({ go }: { go: (route: Route, focus?: string) => void })
             </span>
           </div>
           <div className="row">
-            <a className="btn btn--light" href="#/fixes" onClick={() => go('fixes')}>
-              Read the fixes
+            <a className="btn btn--light" href="#/preview" onClick={() => go('preview')}>
+              See the corrected site
             </a>
-            <a className="btn btn--ghost" href="#/snippets" onClick={() => go('snippets')}>
-              Paste order for Sergio
+            <a className="btn btn--ghost" href="#/fixes" onClick={() => go('fixes')}>
+              Read the fixes
             </a>
           </div>
         </div>
