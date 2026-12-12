@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace lastmod values when the pages actually change. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://lezamateam.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/en/websites</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/websites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/sitios-web"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/websites"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/es/sitios-web</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/websites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/sitios-web"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/websites"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/servicios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/services"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/es/servicios</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/servicios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/services"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/en/preview</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/preview"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/vista-previa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/preview"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/es/vista-previa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/preview"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/vista-previa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/preview"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/contacto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/contact"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://lezamateam.com/es/contacto</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lezamateam.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lezamateam.com/es/contacto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lezamateam.com/en/contact"/>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <!--
+    NOT INCLUDED YET — these return 404 today.
+    Create the pages, then add them here together with their EN twin:
+      /en/work      <-> /es/portafolio
+      /en/privacy   <-> /es/privacidad
+      /en/terms     <-> /es/terminos
+  -->
+
+</urlset>
