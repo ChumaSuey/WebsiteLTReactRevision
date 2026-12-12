@@ -1,0 +1,165 @@
+{
+  "domain": "lezamateam.com",
+  "capturedAt": "2026-12-11",
+  "platform": {
+    "stack": "GoHighLevel / LeadConnector funnel page",
+    "implementation": "One 'custom code' block: HTML + scoped .lz CSS + vanilla JS",
+    "imageCdn": "files.leadconnectorhq.com",
+    "formProvider": "GHL forms (native to the page)"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "lang": "en",
+      "title": "Web Design & AI Automation in Indianapolis · Lezama Team",
+      "canonical": "https://lezamateam.com/en",
+      "hreflangLinks": 0,
+      "htmlKb": 267.4,
+      "forms": 0,
+      "images": 9,
+      "analytics": [],
+      "note": "Apex returns 200 and canonicalises to /en. No 301, so the redirect relies entirely on the canonical."
+    },
+    {
+      "path": "/en",
+      "lang": "en",
+      "title": "Web Design & AI Automation in Indianapolis · Lezama Team",
+      "canonical": "https://lezamateam.com/en",
+      "hreflangLinks": 0,
+      "htmlKb": 267.3,
+      "forms": 0,
+      "images": 9,
+      "analytics": [],
+      "h1": "Web Design & AI Automation for Local Businesses in Indianapolis",
+      "h2": [
+        "You're not losing customers to better businesses. You're losing them to faster ones.",
+        "One system to get found, get booked, and get paid.",
+        "Don't take our word for it. See it first.",
+        "Built from scratch for local businesses.",
+        "From first call to live site in 4 steps.",
+        "No middlemen. No account managers. Just the owner.",
+        "Questions, answered.",
+        "Your next client is already searching. Make sure they find you."
+      ],
+      "h3": [
+        "Invisible on Google",
+        "Slow replies",
+        "No follow up",
+        "A site that looks outdated",
+        "Websites & Automation",
+        "CRM",
+        "Email Marketing",
+        "Branding",
+        "Answer 6 quick questions",
+        "We build your preview",
+        "You decide",
+        "Cleancoat Property Services",
+        "Lilian Moreno",
+        "Copperline Roofing",
+        "Free strategy call",
+        "Custom plan",
+        "We design and build",
+        "Launch when you're 100% happy"
+      ],
+      "ctas": [
+        { "label": "Get My Free Preview", "href": "/en/preview", "count": 5 },
+        { "label": "Book a Free Call", "href": "/en/contact", "count": 2 },
+        { "label": "See all work", "href": "/en/work", "count": 1 }
+      ]
+    },
+    {
+      "path": "/es",
+      "lang": "es",
+      "title": "Diseño Web y Automatización con IA en Indianápolis · Lezama Team",
+      "canonical": "https://lezamateam.com/es",
+      "hreflangLinks": 0,
+      "htmlKb": 222.5,
+      "forms": 0,
+      "images": 9,
+      "analytics": [],
+      "note": "Correct <html lang=\"es\"> and dedicated OG image, but no hreflang links, so Google has no explicit EN/ES pairing."
+    },
+    {
+      "path": "/en/websites",
+      "lang": "en",
+      "title": "Website Design & Automation in Indianapolis · Lezama Team",
+      "canonical": "https://lezamateam.com/en/websites",
+      "hreflangLinks": 0,
+      "htmlKb": 246.3,
+      "forms": 0,
+      "images": 4,
+      "analytics": [],
+      "h1": "Website Design & Automation for Local Businesses in Indianapolis",
+      "h2": [
+        "Most websites are digital brochures. Yours should be a sales tool.",
+        "Three levels. One goal: more clients.",
+        "What's in each plan.",
+        "Grow your system one piece at a time.",
+        "From first call to live site in 4 steps.",
+        "Questions, answered.",
+        "Your next client is already searching. Make sure they find you."
+      ],
+      "h3": ["They don't get found", "They don't capture leads", "They don't follow up", "Basic", "Growth", "Scale", "CRM", "Email Marketing", "Branding"],
+      "priceHits": 0,
+      "note": "Sells three tiers (Basic / Growth / Scale) with zero prices on the page."
+    },
+    {
+      "path": "/en/work",
+      "lang": "en",
+      "title": "Our Work — Web Design Portfolio in Indianapolis · Lezama Team",
+      "canonical": "https://lezamateam.com/en/work",
+      "hreflangLinks": 0,
+      "htmlKb": 203.5,
+      "forms": 0,
+      "images": 3,
+      "analytics": [],
+      "h1": "Web Design Portfolio for Local Businesses in Indianapolis",
+      "h2": [
+        "Cleancoat Property Services",
+        "What your industry could look like.",
+        "What every site comes with.",
+        "Questions, answered.",
+        "Your next client is already searching. Make sure they find you."
+      ],
+      "h3": ["Lilian Moreno", "Copperline Roofing", "Built from scratch", "Mobile-first", "Made to get calls", "Ready for Google"],
+      "note": "Three projects, one client project and two concepts. No testimonials and no capture form."
+    },
+    {
+      "path": "/en/preview",
+      "lang": "en",
+      "title": "Free Website Preview in 48 Hours · Lezama Team",
+      "canonical": null,
+      "hreflangLinks": 0,
+      "htmlKb": 185.1,
+      "forms": "present",
+      "analytics": [],
+      "note": "The only page with a lead form. Missing canonical tag."
+    }
+  ],
+  "measurements": {
+    "robotsTxt": { "status": 200, "bytes": 0, "verdict": "empty file" },
+    "sitemapXml": { "status": 200, "urls": 0, "verdict": "valid but empty <urlset>" },
+    "hreflangLinkTags": 0,
+    "analyticsVendors": 0,
+    "internalLinksChecked": 16,
+    "brokenLinks": [
+      { "href": "/es/portafolio", "status": 404, "where": "Spanish main nav" },
+      { "href": "/es/privacidad", "status": 404, "where": "Spanish footer · legal" },
+      { "href": "/es/terminos", "status": 404, "where": "Spanish footer · legal" }
+    ],
+    "fontWeights": 8,
+    "fontFamilies": 2,
+    "heroImageKb": 35,
+    "largestPortfolioImageKb": 111.9,
+    "inlineCssShareOfHtml": "≈85%",
+    "portfolio": [
+      { "name": "Cleancoat Property Services", "type": "Client project", "imageKb": 35 },
+      { "name": "Lilian Moreno", "type": "Concept", "imageKb": 74.8 },
+      { "name": "Copperline Roofing", "type": "Concept", "imageKb": 111.9 }
+    ],
+    "testimonials": 0,
+    "reviews": 0,
+    "ownerPhoto": false,
+    "phoneLinks": 0
+  }
+}
