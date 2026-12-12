@@ -43,6 +43,7 @@ Node 20+ required (built on Node 24).
 ```
 proposal/
   audit.md            the written handover (EN + ES copy variants)
+  worklogCHsimplified.md  what was cut from the preview and why (applied log)
 snippet/
   README.md           paste order + platform caveat for root files
   robots.txt          upload to the domain root
@@ -109,8 +110,10 @@ section can be lifted into the custom-code field almost verbatim.
 
 - **Sample content is labelled.** The banner at the top says so, and it dismisses. Prices, quotes
   and the review count are placeholders; nothing fake should ship.
-- **Annotations are on by default.** Numbered markers sit on each fixed section (desktop) and a
-  drawer lists every fix on the page with a link back to the matching card.
+- **Annotations are on by default standalone.** Numbered markers sit on each fixed section (desktop)
+  and a drawer lists every fix on the page with a link back to the matching card. The report's
+  Preview tab loads the iframe with `?anno=off` so the page itself is judged first; the drawer
+  button still turns the markers back on.
 - **The Spanish switcher is disabled, not fake.** The preview does not include ES pages, so the
   control is marked as unavailable instead of pointing at another 404.
 - **The form is a UI demo.** It validates and shows a success state, then says it would create a

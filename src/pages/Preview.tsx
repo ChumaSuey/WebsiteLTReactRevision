@@ -47,7 +47,7 @@ export function Preview({ page, to }: { page: string | null; to: string | null }
     )
   }
 
-  const src = `${base}after/${meta.file}${to ? `#${to}` : ''}`
+  const src = `${base}after/${meta.file}?anno=off${to ? `#${to}` : ''}`
 
   return (
     <>
@@ -67,8 +67,8 @@ export function Preview({ page, to }: { page: string | null; to: string | null }
         />
       </div>
       <p className="preview__hint">
-        Annotations are on inside the page: the numbered markers and the drawer in the corner link
-        back to the matching fix.
+        Annotations are off here so you judge the page itself. The Annotations button in the page
+        corner turns the numbered markers back on.
       </p>
     </>
   )
