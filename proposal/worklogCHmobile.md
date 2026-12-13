@@ -261,9 +261,11 @@ Interaction checks:
 
 No copy or content-model changes. Build verified with `npm run build` after each step.
 
-> **Cache note.** Pages serves `assets/site.css` with `max-age=600` and the file has no content
-> hash, so a phone can keep the old stylesheet for ~10 minutes after a deploy. The three HTML
-> files now request `assets/site.css?v=1.1`. **Bump that query whenever `site.css` changes.**
+> **Cache note.** The three HTML files request `assets/site.css?v=1.1`. The query string only
+> bypasses the **browser** cache (browsers key on the full URL); GitHub Pages ignores query
+> strings when it caches at the edge, so `?v=` does **not** purge the CDN — a deploy does. Still
+> worth bumping whenever `site.css` changes, because it is what stops a reviewer's phone from
+> using the stylesheet it cached an hour ago.
 
 ---
 
@@ -365,6 +367,26 @@ Edge cases checked:
   example screenshots; that is being noted for Sergio's side, not changed here.
 - **Contact-the-developer section.** Raised as a doubt, not as feedback. Left untouched.
 - **Carousel.** Kept in the worklog as the fallback, not shipped.
+
+### 11.7 Deploy incident (2026-12-13)
+
+The first deployment of commit `1395f94` published correctly, but the GitHub Pages edge cached a
+**zero-byte gzip variant** of `after/index.html`. Identity requests returned 31,641 bytes; requests
+with `Accept-Encoding: gzip` returned `200` with `Content-Length: 0` and ETag `"…-0"`. Every browser
+sent gzip, so the page rendered blank — including the report's Preview iframe, which loads
+`after/index.html?anno=off` and therefore hits the same cache key. `after/websites.html` and
+`after/work.html` were unaffected.
+
+Query strings did not help: `?x=1`, `?anno=off` and `?v=2` all returned the same poisoned ETag,
+which confirms Pages ignores queries in its edge cache key.
+
+Resolution: re-running the workflow (run `49165266207`, attempt 2) purged the CDN and regenerated
+the variant. New ETag `W/"6b1f0f85-…"`, all three pages serve full bodies under gzip. Verified in
+Chromium at 390×844 and 1440×900, both standalone and inside the Preview iframe.
+
+**If this recurs:** re-run the deploy first, and only rename the entry point (for example
+`after/home.html` plus a `pageMeta` update in `src/pages/Preview.tsx`) if a second re-run does not
+clear it — renaming changes the cache key and is deterministic.
 
 ---
 
