@@ -2147,3 +2147,87 @@ body.at-footer .lz-anno {
     padding: 0 16px;
   }
 }
+
+/* ==========================================================================
+   v1.1 - Plans on phones
+   The three tiers stack at 640px and below, so the price comparison disappears.
+   A 3-up strip keeps all three visible without any interaction.
+   ========================================================================== */
+
+.lz-tiers__quick {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .lz-tiers__quick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+  }
+
+  .lz-tiers__quick > div {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  .lz-tiers__quick .is-featured {
+    border-color: var(--blue);
+  }
+
+  .lz-tiers__quick b {
+    display: block;
+    font-size: clamp(10px, 2.7vw, 11px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lz-tiers__quick span {
+    display: block;
+    font-family: "Barlow Condensed", Impact, sans-serif;
+    font-weight: 900;
+    font-size: clamp(17px, 5.4vw, 21px);
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  .lz-tiers__quick i {
+    display: block;
+    font-style: normal;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+}
+
+/* Tablets fell into a 2 + 1 layout: two cards, then Scale across the full row.
+   Three real columns keep the three prices level. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .lz-tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lz-tiers .lz-tier:last-child {
+    grid-column: auto;
+  }
+
+  .lz-tier {
+    padding: 22px 16px;
+  }
+
+  .lz-tier__price {
+    font-size: 38px;
+  }
+
+  .lz-tier li {
+    font-size: 13px;
+  }
+}

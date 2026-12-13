@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1A2E'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,Arial,sans-serif' font-size='28' font-weight='bold' text-anchor='middle' fill='%23fff'%3ELT%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/site.css?v=1.1" />
   </head>
   <body>
     <div class="lz">
@@ -338,6 +338,24 @@
                 Most projects land here. The preview and the strategy call are free, so you know
                 the exact price before you commit to anything.
               </p>
+            </div>
+
+            <!-- v1.1 - at-a-glance prices, phones only. Summary of the cards below;
+                 hidden from assistive tech on purpose so plans are not announced twice. -->
+            <div class="lz-tiers__quick" aria-hidden="true">
+              <div>
+                <b>Basic</b>
+                <span>$1,900</span>
+              </div>
+              <div class="is-featured">
+                <b>Growth</b>
+                <span>$2,900</span>
+                <i>Popular</i>
+              </div>
+              <div>
+                <b>Scale</b>
+                <span>$4,900</span>
+              </div>
             </div>
 
             <div class="lz-tiers">

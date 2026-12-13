@@ -5,7 +5,7 @@
 |  |  |
 | --- | --- |
 | **Date** | 2026-12-12 |
-| **Status** | **Audited and patched** 2026-12-12. |
+| **Status** | **Audited and patched** 2026-12-12 · **v1.1** plans on phones 2026-12-13. |
 | **Scope** | `public/after/index.html`, `websites.html`, `work.html`, `assets/site.css`, `assets/site.js` |
 | **Out of scope** | Spanish pages (not in the preview), GHL snippets, the React report outside the Preview tab |
 | **Goal** | Confirm the corrected site works on phones, including the annotations summary, and fix what does not |
@@ -242,6 +242,7 @@ Interaction checks:
 | v0.1 | 2026-12-12 | Audit of the applied build at 320 / 360 / 390 / 414; eight defects recorded |
 | v0.2 | 2026-12-12 | Observer, persistence, visibility, tap-target, small-phone and tablet patches applied |
 | v1.0 | 2026-12-12 | Full re-verification; before/after table; accepted limitations |
+| v1.1 | 2026-12-13 | Plans on phones: 3-up price strip at ≤640px; true 3 columns restored at 641–1024px; stylesheet cache-busted |
 
 ---
 
@@ -251,15 +252,130 @@ Interaction checks:
 | --- | --- |
 | `public/after/assets/site.js` | `#hero` observer target + fallback; `sessionStorage` flag for `?anno=off`; explicit toggle clears the flag |
 | `public/after/assets/site.css` | `visibility` on the drawer states; footer link `min-height`; banner close 34px; ≤380px hero compaction; 861–1024px pillar span and menu spacing |
+| `public/after/assets/site.css` | v1.1: `.lz-tiers__quick` strip at ≤640px; 641–1024px tier grid forced to three columns |
+| `public/after/index.html` | v1.1: strip inserted in `#pricing`; stylesheet query bumped to `?v=1.1` |
+| `public/after/websites.html` | v1.1: strip inserted in `#tiers`; stylesheet query bumped to `?v=1.1` |
+| `public/after/work.html` | v1.1: stylesheet query bumped to `?v=1.1` (no markup change) |
 | `proposal/worklogCHsimplified.md` | v1.1 section pointing here |
 | `proposal/worklogCHmobile.md` | This document |
 
-No HTML, copy or content-model changes. Build verified with `npm run build` after each step.
+No copy or content-model changes. Build verified with `npm run build` after each step.
+
+> **Cache note.** Pages serves `assets/site.css` with `max-age=600` and the file has no content
+> hash, so a phone can keep the old stylesheet for ~10 minutes after a deploy. The three HTML
+> files now request `assets/site.css?v=1.1`. **Bump that query whenever `site.css` changes.**
 
 ---
 
-## 11. Summary (plain English)
+## 11. v1.1 — Plans on phones (review feedback)
+
+|  |  |
+| --- | --- |
+| **Date** | 2026-12-13 |
+| **Trigger** | Reviewer feedback on the report's Preview tab, seen on a phone: *"la parte de los planes, que se vean los 3 uno al lado del otro, y que tenga su sección, que no tenga que dar clic en plan para verlos."* |
+| **Scope** | `index.html#pricing`, `websites.html#tiers`, `assets/site.css`, plus the stylesheet query on all three pages |
+| **Out of scope** | Work / portfolio content, extra example screenshots, the Spanish pages, the GHL snippet bundle |
+
+### 11.1 The defect
+
+The three tiers are a 3-column grid above 640px, but `@media (max-width: 640px)` collapses
+`.lz-tiers` to one column. On a phone each tier is therefore about a full screen tall, and the
+three prices can never be compared without scrolling — the comparison simply disappears.
+
+Measured on the build before the patch, at 390px: `.lz-wrap` leaves 350px, two 12px gaps leave
+326px, so **108px per card**, minus `padding: 30px 26px` = **56px of usable text width**. The
+cards are legible only when stacked, which is why they were stacked.
+
+A second, related case: between 641 and 1024px the grid was `repeat(2, …)` with
+`.lz-tiers .lz-tier:last-child { grid-column: span 2 }`, so tablets and phone landscape showed
+two cards plus a stranded full-width third card — the three prices were not level there either.
+
+### 11.2 Options considered
+
+| Option | Verdict |
+| --- | --- |
+| **A. 3-up price strip above the cards (chosen)** | All three names and prices visible with zero interaction, full cards keep their bullets and CTAs below. ~15 lines of HTML, ~40 of CSS. |
+| B. Scroll-snap carousel with peek | One component and a native feel, but carousels hide content from people who never swipe, and the ask was specifically "no clicks". Recorded as the fallback if the strip tests badly. |
+| C. Three micro-cards with bullets | At 56px of text per card the bullets would have to drop to 10–11px. Illegible, and it cheapens the exact section that is meant to build trust. |
+| D. Accordion per plan | Requires a tap. That is the behaviour the feedback rejected. |
+| E. Duplicate the block and hide one copy by breakpoint | Two sources of truth for prices, plus screen readers would read both. Rejected. |
+
+### 11.3 Patch
+
+**Markup.** A summary strip is inserted immediately before `.lz-tiers`, identically on Home
+(`#pricing`) and Websites (`#tiers`):
+
+```html
+<div class="lz-tiers__quick" aria-hidden="true">
+  <div><b>Basic</b><span>$1,900</span></div>
+  <div class="is-featured"><b>Growth</b><span>$2,900</span><i>Popular</i></div>
+  <div><b>Scale</b><span>$4,900</span></div>
+</div>
+```
+
+It is a **visual summary only**: `aria-hidden="true"`, with the full cards remaining the
+single accessible source of truth, so a screen reader does not hear each price twice.
+
+**Styles.** `display: none` by default, `display: grid` with three `minmax(0, 1fr)` columns at
+≤640px. Both the plan name and the price use `clamp()` because the column runs from 119px at
+414px down to 88px at 320px:
+
+```css
+.lz-tiers__quick b    { font-size: clamp(10px, 2.7vw, 11px); }
+.lz-tiers__quick span { font-size: clamp(17px, 5.4vw, 21px); }
+```
+
+**Tablet override.** `@media (min-width: 641px) and (max-width: 1024px)` forces
+`repeat(3, minmax(0, 1fr))`, clears the inherited `:last-child { grid-column: span 2 }`, and
+tightens `padding` to `22px 16px`, price to 38px and list text to 13px, so three cards still fit.
+
+### 11.4 Verification (measured, Chromium via Playwright)
+
+| Width × page | Strip | Columns | Price font | Page overflow | `h1` |
+| --- | --- | --- | --- | --- | --- |
+| 320 × home / websites | visible, 280px | 88 / 88 / 88px | 17.28px | 0px | 1 |
+| 360 × home / websites | visible, 320px | 101.3 × 3 | 19.44px | 0px | 1 |
+| 390 × home / websites | visible, 350px | 111.3 × 3 | 21px | 0px | 1 |
+| 414 × home / websites | visible, 374px | 119.3 × 3 | 21px | 0px | 1 |
+| 768 × home / websites | hidden | 230.7 × 3 | 38px (cards) | 0px | 1 |
+| 844 × 390 landscape | hidden | 256 × 3 | 38px (cards) | 0px | 1 |
+| 1280 × home / websites | hidden | 370.7 × 3 | 46px (cards) | 0px | 1 |
+
+Edge cases checked:
+
+- At 320px `$1,900` measures 74px inside a 76px content box: it fits without wrapping.
+- The strip's middle cell carries the blue border and the `POPULAR` label; the cards keep their
+  own `MOST POPULAR` flag on Growth only, so the two do not disagree.
+- The strip sits inside the section, above the first card, so the sticky CTA never covers it.
+- `aria-hidden` is `true` at every width, and the strip is `display: none` above 640px.
+- No horizontal page overflow at any of the seven widths, on either page.
+
+### 11.5 Accepted limitations
+
+| Item | Why it is acceptable |
+| --- | --- |
+| Names and prices appear twice visually (strip + cards) | The strip is `aria-hidden`; it is a summary, not a second source of truth, and the markup is static so the two cannot drift |
+| Strip shows name, price and flag only | At 88–119px per cell, bullets are unreadable; every inclusion stays in the cards immediately below |
+| 641–700px cards still wrap their bullets over two lines | The three prices stay level, which is the point of the request; the range is rare (small tablet portrait) |
+| `site.css?v=1.1` must be bumped by hand | No build hash on the GHL-shaped files; the alternative was a bundler, which would break the "paste into GHL" contract |
+
+### 11.6 Not done, on purpose
+
+- **Work / portfolio examples.** Separate page, separate owner. Reviewer also asked for more
+  example screenshots; that is being noted for Sergio's side, not changed here.
+- **Contact-the-developer section.** Raised as a doubt, not as feedback. Left untouched.
+- **Carousel.** Kept in the worklog as the fallback, not shipped.
+
+---
+
+## 12. Summary (plain English)
 
 The mobile layout was already solid: nothing overflowed at any width, the form was thumb-sized, and the annotations summary fit on screen even at 320×568. The bug was that the phone-only controls were wired to an element that only exists on the home page, so the sticky call bar and the annotation drawer silently disappeared on Websites and Work.
 
 The fix is one selector, plus a session flag so the "markers off" state survives navigation inside the preview, plus `visibility` so the hidden button is not a keyboard trap. The remaining changes are hygiene: 32px footer targets, a 320px hero that puts the CTA back above the fold, and a tablet grid that no longer leaves a card stranded.
+
+**v1.1, added 2026-12-13.** The three plans could not be compared on a phone: at 390px the
+cards stack, so Basic, Growth and Scale each take a screen. A three-cell strip with the name and
+the "from" price now sits directly above the cards at ≤640px, and the 641–1024px range gets real
+three-column cards instead of the 2 + 1 layout. No interaction, no duplicated source of truth,
+and the full cards — bullets, buttons, flags — are untouched underneath.
